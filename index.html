@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>URL Shortener</title>
+</head>
+<body>
+  <h2>🔗 URL Shortener</h2>
+  <form id="shortenForm">
+    <input type="text" id="url" placeholder="Enter long URL" required>
+    <input type="text" id="slug" placeholder="Custom slug (optional)">
+    <button type="submit">Shorten</button>
+  </form>
+  <p id="result"></p>
+
+  <script>
+    document.getElementById("shortenForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      let url = document.getElementById("url").value;
+      let slug = document.getElementById("slug").value;
+
+      let res = await fetch("/api/shorten", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ originalUrl: url, customSlug: slug })
+      });
+      let data = await res.json();
+      document.getElementById("result").innerText = "Short URL: " + data.shortUrl;
+    });
+  </script>
+</body>
+</html>
